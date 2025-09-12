@@ -20,7 +20,6 @@ func NewMeterProviderCtx(ctx context.Context, opts ...metricsdk.Option) context.
 func MeterProviderFromCtx(ctx context.Context) metric.MeterProvider {
 	if tp, ok := ctx.Value(meterProviderCtxKey{}).(metric.MeterProvider); ok {
 		return tp
-	} else {
-		return otel.GetMeterProvider()
 	}
+	return otel.GetMeterProvider()
 }

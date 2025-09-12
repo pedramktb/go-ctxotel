@@ -20,7 +20,6 @@ func NewTracerProviderCtx(ctx context.Context, opts ...tracesdk.TracerProviderOp
 func TracerProviderFromCtx(ctx context.Context) trace.TracerProvider {
 	if tp, ok := ctx.Value(traceProviderCtxKey{}).(trace.TracerProvider); ok {
 		return tp
-	} else {
-		return otel.GetTracerProvider()
 	}
+	return otel.GetTracerProvider()
 }
