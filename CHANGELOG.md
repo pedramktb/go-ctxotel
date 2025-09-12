@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [v1.0.1] - 2025-09-12
+
+### Added
+
+- MeterProvider to context functions
+
+---
+
 ## [v1.0.0] - 2025-09-11
 
 ### Added
