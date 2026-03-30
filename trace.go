@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/codes"
 	tracesdk "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -22,4 +23,21 @@ func TracerProviderFromCtx(ctx context.Context) trace.TracerProvider {
 		return tp
 	}
 	return otel.GetTracerProvider()
+}
+
+// EndSpan ends the span, and if err points to a non-nil error it records the
+// error and sets the span status to Error. Intended to be used with a named
+// return error as a drop-in replacement for defer span.End():
+//
+//	func doWork(ctx context.Context) (err error) {
+//	    ctx, span := tracer.Start(ctx, "doWork")
+//	    defer ctxotel.EndSpan(span, &err)
+//	    ...
+//	}
+func EndSpan(span trace.Span, err *error) {
+	if err != nil && *err != nil {
+		span.RecordError(*err)
+		span.SetStatus(codes.Error, (*err).Error())
+	}
+	span.End()
 }
